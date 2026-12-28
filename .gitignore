@@ -1,0 +1,11 @@
+# Secrets
+.env
+
+# Manuals are copyrighted, so they stay on your own computer
+data/manuals/*
+!data/manuals/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
