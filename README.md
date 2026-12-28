@@ -3,7 +3,8 @@
 Answers questions from industrial pump manuals and shows the page each answer
 came from.
 
-**Status:** session 1 of 10. The project runs, but it does not answer questions yet.
+**Status:** session 2 of 10. The project reads manuals page by page, but it does not answer
+questions yet.
 
 ## Run it on Windows
 
@@ -24,6 +25,18 @@ Press Ctrl+C to stop the app.
 ```powershell
 .venv\Scripts\python -m pytest
 ```
+
+## Check the text of a manual
+
+This prints five random pages, to compare by eye with the real PDF. The two
+numbers are the first and last page to read, and you can leave them out.
+
+```powershell
+.venv\Scripts\python check_pages.py data\manuals\NAME.pdf 5 32
+```
+
+Page numbers count from the first page of the file, as a PDF viewer does. They
+can differ from the numbers printed on the pages.
 
 ## Manuals
 
