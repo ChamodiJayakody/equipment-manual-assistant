@@ -3,7 +3,7 @@
 Answers questions from industrial pump manuals and shows the page each answer
 came from.
 
-**Status:** session 2 of 10. The project reads manuals page by page, but it does not answer
+**Status:** session 3 of 10. The project reads manuals page by page, but it does not answer
 questions yet.
 
 ## Run it on Windows
