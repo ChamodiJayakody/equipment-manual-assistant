@@ -32,7 +32,7 @@ This prints five random pages, to compare by eye with the real PDF. The two
 numbers are the first and last page to read, and you can leave them out.
 
 ```powershell
-.venv\Scripts\python check_pages.py data\manuals\NAME.pdf 5 32
+.venv\Scripts\python check_pages.py data\manuals\goulds-3656-3756.pdf 1 14
 ```
 
 Page numbers count from the first page of the file, as a PDF viewer does. They
@@ -40,9 +40,18 @@ can differ from the numbers printed on the pages.
 
 ## Manuals
 
-The PDFs are copyrighted, so they are not in this repository. Download them into
-`data/manuals/`:
+The PDFs are copyrighted, so they are not in this repository. Download each one
+into `data/manuals/` and save it under the file name below, because the app uses
+the file name as the manual's name.
 
-- [Berkeley frame-mounted centrifugal pumps (BE839)](https://www.pentair.com:443/content/dam/extranet/web/nam/berkeley/manuals/be839-belt-driven-frame-mounted-centrifugal-pump-iom.pdf)
-- [Goulds 3656/3756 (IM190)](https://prod.xylem.com/siteassets/brand/goulds-water-technology/resources/manual/im190.pdf)
-- [Grundfos CR, CRN 95-255](https://api.grundfos.com/literature/Grundfosliterature-6012970.pdf), English pages 5 to 32
+| Manual | Save as | English pages |
+| --- | --- | --- |
+| [Berkeley frame-mounted pumps (BE839)](https://www.pentair.com/content/dam/extranet/web/nam/berkeley/manuals/be839-belt-driven-frame-mounted-centrifugal-pump-iom.pdf) | `berkeley-be839.pdf` | 1 to 30 |
+| [Goulds 3656/3756 (IM190)](https://prod.xylem.com/siteassets/brand/goulds-water-technology/resources/manual/im190.pdf) | `goulds-3656-3756.pdf` | 1 to 14 |
+| [Grundfos CR, CRI, CRN 1s-255](https://api.grundfos.com/literature/Grundfosliterature-6012970.pdf) | `grundfos-cr.pdf` | 1 to 52 |
+
+## Why PDFium reads the PDFs
+
+The first library tried, pypdf, lost most of the 2s in the Goulds manual: "212º F"
+came out as "1º F" with invisible characters around the 1. PDFium reads the same
+page correctly.

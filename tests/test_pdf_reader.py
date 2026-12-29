@@ -1,7 +1,7 @@
 import pytest
 from fpdf import FPDF
 
-from app.pdf_reader import Page, read_pages
+from app.pdf_reader import Page, clean_text, read_pages
 
 
 @pytest.fixture
@@ -37,3 +37,9 @@ def test_page_numbers_stay_right_when_the_first_page_is_skipped(pump_manual):
 def test_impossible_page_range_is_refused(pump_manual, first_page, last_page):
     with pytest.raises(ValueError, match="has 3 pages"):
         read_pages(pump_manual, first_page, last_page)
+
+
+def test_clean_text_restores_hyphens_and_line_endings():
+    assert clean_text("Check the align\x02ment.\r\nStop.\r\n") == (
+        "Check the align-ment.\nStop."
+    )
