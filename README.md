@@ -8,7 +8,7 @@ project does not answer questions yet.
 
 ## Run it on Windows
 
-You need Python 3.11 or newer. In PowerShell, inside the project folder:
+You need Python 3.12 or newer. In PowerShell, inside the project folder:
 
 ```powershell
 python -m venv .venv
