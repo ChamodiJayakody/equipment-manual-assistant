@@ -3,8 +3,8 @@
 Answers questions from industrial pump manuals and shows the page each answer
 came from.
 
-**Status:** session 3 of 10. The project reads manuals page by page, but it does not answer
-questions yet.
+**Status:** session 4 of 10. The manuals are in the database as searchable pieces, but the
+project does not answer questions yet.
 
 ## Run it on Windows
 
@@ -20,11 +20,28 @@ Open http://127.0.0.1:8000/health and you should see `{"status":"running"}`.
 FastAPI also makes a documentation page at http://127.0.0.1:8000/docs.
 Press Ctrl+C to stop the app.
 
+## Load the manuals into the database
+
+You need [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/),
+open and running, and the three PDFs from the [Manuals](#manuals) section.
+
+```powershell
+copy .env.example .env
+docker compose up -d --wait
+.venv\Scripts\python load_manuals.py
+```
+
+The last line should say `Total: 266 chunks in the database`. The first run also
+downloads the embedding model, about 90 MB. `docker compose stop` stops the
+database and keeps its data.
+
 ## Run the tests
 
 ```powershell
 .venv\Scripts\python -m pytest
 ```
+
+The database tests are skipped if the database isn't running.
 
 ## Check the text of a manual
 

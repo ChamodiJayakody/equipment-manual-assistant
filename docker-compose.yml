@@ -1,0 +1,17 @@
+# The database for development. It only accepts connections from this computer,
+# so the simple password below is fine here. Don't use it online.
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: manuals
+      POSTGRES_PASSWORD: manuals
+      POSTGRES_DB: manuals
+    ports:
+      # 5433 on this computer, in case another PostgreSQL already uses 5432.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+
+volumes:
+  db-data:

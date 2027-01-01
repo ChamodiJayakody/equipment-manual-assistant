@@ -1,6 +1,11 @@
 fastapi==0.170.0
 fpdf2==2.9.0
 httpx2==2.18.3
+numpy==2.6.0
+pgvector==0.5.1
+psycopg[binary]==3.3.11
 pypdfium2==5.16.1
 pytest==9.2.0
+python-dotenv==1.2.5
+sentence-transformers==6.3.0
 uvicorn==0.58.0
