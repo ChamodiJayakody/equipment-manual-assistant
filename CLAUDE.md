@@ -11,6 +11,7 @@ interviews.
 - PostgreSQL with pgvector
 - Sentence Transformers for embeddings
 - A hosted model API for answers
+- Docker for the database and for running Python
 
 ## How to work
 

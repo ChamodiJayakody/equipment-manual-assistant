@@ -8,40 +8,39 @@ project does not answer questions yet.
 
 ## Run it on Windows
 
-You need Python 3.12 or newer. In PowerShell, inside the project folder:
+You need [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/),
+open and running. Python runs inside Docker too, because Windows can block some
+of the library files it needs. In PowerShell, inside the project folder:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m uvicorn app.main:app --reload
+docker compose up -d --build --wait
 ```
 
-Open http://127.0.0.1:8000/health and you should see `{"status":"running"}`.
-FastAPI also makes a documentation page at http://127.0.0.1:8000/docs.
-Press Ctrl+C to stop the app.
+The first time, this downloads about 500 MB for the Python code, plus the
+database. Then open http://127.0.0.1:8000/health and you should see
+`{"status":"running"}`. FastAPI also makes a documentation page at
+http://127.0.0.1:8000/docs.
+
+Changes to the code work straight away. Run the command again only when
+`requirements.txt` or `Dockerfile` changes. `docker compose stop` stops
+everything and keeps the data.
 
 ## Load the manuals into the database
 
-You need [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/),
-open and running, and the three PDFs from the [Manuals](#manuals) section.
+First download the three PDFs from the [Manuals](#manuals) section.
 
 ```powershell
-copy .env.example .env
-docker compose up -d --wait
-.venv\Scripts\python load_manuals.py
+docker compose exec app python load_manuals.py
 ```
 
 The last line should say `Total: 266 chunks in the database`. The first run also
-downloads the embedding model, about 90 MB. `docker compose stop` stops the
-database and keeps its data.
+downloads the embedding model, about 90 MB.
 
 ## Run the tests
 
 ```powershell
-.venv\Scripts\python -m pytest
+docker compose exec app python -m pytest
 ```
-
-The database tests are skipped if the database isn't running.
 
 ## Check the text of a manual
 
@@ -49,7 +48,7 @@ This prints five random pages, to compare by eye with the real PDF. The two
 numbers are the first and last page to read, and you can leave them out.
 
 ```powershell
-.venv\Scripts\python check_pages.py data\manuals\goulds-3656-3756.pdf 1 14
+docker compose exec app python check_pages.py data/manuals/goulds-3656-3756.pdf 1 14
 ```
 
 Page numbers count from the first page of the file, as a PDF viewer does. They

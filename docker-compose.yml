@@ -1,5 +1,6 @@
-# The database for development. It only accepts connections from this computer,
-# so the simple password below is fine here. Don't use it online.
+# Two boxes for development: the database, and the Python code. They only
+# accept connections from this computer, so the simple password is fine here.
+# Don't use it online.
 services:
   db:
     image: pgvector/pgvector:pg18
@@ -7,11 +8,30 @@ services:
       POSTGRES_USER: manuals
       POSTGRES_PASSWORD: manuals
       POSTGRES_DB: manuals
-    ports:
-      # 5433 on this computer, in case another PostgreSQL already uses 5432.
-      - "127.0.0.1:5433:5432"
     volumes:
       - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "--host=127.0.0.1", "--username=manuals"]
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Inside Docker, the database's address is its name above: db.
+      DATABASE_URL: postgresql://manuals:manuals@db:5432/manuals
+      PYTHONDONTWRITEBYTECODE: "1"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Share the project folder, so code changes work without a rebuild.
+      - .:/code
+      # Keep the downloaded model between runs.
+      - model-cache:/root/.cache/huggingface
 
 volumes:
   db-data:
+  model-cache:
