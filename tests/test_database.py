@@ -1,24 +1,8 @@
 import numpy as np
-import psycopg
-import pytest
 
 from app.chunker import Chunk
-from app.database import connect, count_chunks, create_table, replace_manual
+from app.database import count_chunks, replace_manual
 from app.embedder import EMBEDDING_SIZE
-
-
-@pytest.fixture
-def connection():
-    """An empty chunks table. Every change is undone after the test."""
-    try:
-        connection = connect()
-    except (KeyError, psycopg.OperationalError) as error:
-        pytest.skip(f"The database isn't ready: {error!r}")
-    create_table(connection)
-    connection.execute("DELETE FROM chunks")
-    yield connection
-    connection.rollback()
-    connection.close()
 
 
 def store(connection, manual, texts):

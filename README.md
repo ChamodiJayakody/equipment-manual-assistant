@@ -3,8 +3,8 @@
 Answers questions from industrial pump manuals and shows the page each answer
 came from.
 
-**Status:** session 4 of 10. The manuals are in the database as searchable pieces, but the
-project does not answer questions yet.
+**Status:** session 5 of 10. You can search the manuals by meaning, but the project does
+not write answers yet.
 
 ## Run it on Windows
 
@@ -35,6 +35,14 @@ docker compose exec app python load_manuals.py
 
 The last line should say `Total: 266 chunks in the database`. The first run also
 downloads the embedding model, about 90 MB.
+
+## Search the manuals
+
+This prints the five pieces of the manuals closest in meaning to a question:
+
+```powershell
+docker compose exec app python search_manuals.py "Why is this pump overheating?"
+```
 
 ## Run the tests
 
