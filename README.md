@@ -3,8 +3,8 @@
 Answers questions from industrial pump manuals and shows the page each answer
 came from.
 
-**Status:** session 5 of 10. You can search the manuals by meaning, but the project does
-not write answers yet.
+**Status:** session 6 of 10. The project answers a question from the command line and
+names the pages to check. It has no web page yet.
 
 ## Run it on Windows
 
@@ -43,6 +43,28 @@ This prints the five pieces of the manuals closest in meaning to a question:
 ```powershell
 docker compose exec app python search_manuals.py "Why is this pump overheating?"
 ```
+
+## Ask a question
+
+The answers are written by Gemini 3.5 Flash-Lite, a model that runs on Google's
+computers, so you need a key:
+
+1. Create a key in [Google AI Studio](https://aistudio.google.com/api-keys).
+2. If you don't have a `.env` file yet, run `copy .env.example .env`.
+3. Run `notepad .env`, put the key after `MODEL_API_KEY=`, and save. Git ignores
+   this file, so the key stays on your computer.
+
+```powershell
+docker compose exec app python ask_manuals.py "Can I reuse the mechanical seal?"
+```
+
+The model sees only the five closest pieces of the manuals. It must name a page
+for each fact, or say "I can't find this in the manuals." The code warns you if
+the answer names a page that wasn't sent to the model. It can't tell whether the
+page really says it, so open the page and check.
+
+On the free tier, Google may use the questions and the manual text you send to
+improve its products, so don't send anything private.
 
 ## Run the tests
 
