@@ -23,4 +23,17 @@ def chunk_page(page: Page, chunk_size: int = 150, overlap: int = 30) -> list[Chu
 
     Raise ValueError if overlap is negative, or not smaller than chunk_size.
     """
-    raise NotImplementedError("Session 3: write this function")
+    if overlap < 0 or overlap >= chunk_size:
+        raise ValueError("overlap must be 0 or more, and smaller than chunk_size")
+
+    words = page.text.split()
+    chunks = []
+    start = 0
+    while start < len(words):
+        end = start + chunk_size
+        piece = words[start:end]
+        chunks.append(Chunk(page.manual, page.number, " ".join(piece)))
+        if end >= len(words):
+            break
+        start = start + chunk_size - overlap
+    return chunks
