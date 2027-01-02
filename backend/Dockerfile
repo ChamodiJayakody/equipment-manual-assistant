@@ -1,8 +1,8 @@
-# The box that runs the Python code. The code itself isn't copied in:
-# docker-compose.yml shares the project folder with the box.
+# The box that runs the backend. The code itself isn't copied in:
+# docker-compose.yml shares the backend folder with the box.
 FROM python:3.13-slim
 
-WORKDIR /code
+WORKDIR /code/backend
 
 # Install PyTorch for ordinary processors first. The default Linux version
 # also brings several gigabytes for NVIDIA graphics cards.

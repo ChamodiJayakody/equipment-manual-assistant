@@ -10,7 +10,7 @@ from app.database import connect, count_chunks, create_table, replace_manual
 from app.embedder import embed_texts
 from app.pdf_reader import read_pages
 
-MANUALS_FOLDER = Path("data/manuals")
+MANUALS_FOLDER = Path(__file__).parent.parent / "data" / "manuals"
 
 # The last English page of each manual. The pages after it repeat the text in
 # other languages, or list addresses.

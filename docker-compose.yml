@@ -1,4 +1,4 @@
-# Two boxes for development: the database, and the Python code. They only
+# Three boxes for development: the database, the backend and the web page. They only
 # accept connections from this computer, so the simple password is fine here.
 # Don't use it online.
 services:
@@ -15,11 +15,15 @@ services:
       interval: 2s
       retries: 30
 
-  app:
-    build: .
+  backend:
+    build: ./backend
     depends_on:
       db:
         condition: service_healthy
+    # Only the backend gets the Gemini key. The web page never sees it.
+    env_file:
+      - path: .env
+        required: false
     environment:
       # Inside Docker, the database's address is its name above: db.
       DATABASE_URL: postgresql://manuals:manuals@db:5432/manuals
@@ -27,10 +31,24 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
-      # Share the project folder, so code changes work without a rebuild.
-      - .:/code
+      # Share the folders, so code changes work without a rebuild.
+      - ./backend:/code/backend
+      - ./data:/code/data
       # Keep the downloaded model between runs.
       - model-cache:/root/.cache/huggingface
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    environment:
+      # Inside Docker, the backend's address is its name above: backend.
+      API_URL: http://backend:8000
+      PYTHONDONTWRITEBYTECODE: "1"
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - ./frontend:/code/frontend
 
 volumes:
   db-data:

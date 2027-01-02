@@ -3,8 +3,8 @@
 Answers questions from industrial pump manuals and shows the page each answer
 came from.
 
-**Status:** session 6 of 10. The project answers a question from the command line and
-names the pages to check. It has no web page yet.
+**Status:** the app works on your own computer, with a web page. Still to come: test
+scores, improvements and an online demo.
 
 ## Run it on Windows
 
@@ -17,12 +17,19 @@ docker compose up -d --build --wait
 ```
 
 The first time, this downloads about 500 MB for the Python code, plus the
-database. Then open http://127.0.0.1:8000/health and you should see
-`{"status":"running"}`. FastAPI also makes a documentation page at
-http://127.0.0.1:8000/docs.
+database. Three parts are now running:
+
+| Part | Address | What it does |
+| --- | --- | --- |
+| Web page (Streamlit), in `frontend/` | http://127.0.0.1:8501 | Takes the question and shows the answer |
+| Backend (FastAPI), in `backend/` | http://127.0.0.1:8000/docs | Searches the manuals and asks the model |
+| Database (PostgreSQL) | inside Docker | Stores the pieces of the manuals |
+
+The web page only talks to the backend. The backend alone has the Gemini key and the
+database. Load the manuals and add your key, as described below, before you ask a question.
 
 Changes to the code work straight away. Run the command again only when
-`requirements.txt` or `Dockerfile` changes. `docker compose stop` stops
+a `requirements.txt` or `Dockerfile` changes. `docker compose stop` stops
 everything and keeps the data.
 
 ## Load the manuals into the database
@@ -30,7 +37,7 @@ everything and keeps the data.
 First download the three PDFs from the [Manuals](#manuals) section.
 
 ```powershell
-docker compose exec app python load_manuals.py
+docker compose exec backend python load_manuals.py
 ```
 
 The last line should say `Total: 266 chunks in the database`. The first run also
@@ -41,7 +48,7 @@ downloads the embedding model, about 90 MB.
 This prints the five pieces of the manuals closest in meaning to a question:
 
 ```powershell
-docker compose exec app python search_manuals.py "Why is this pump overheating?"
+docker compose exec backend python search_manuals.py "Why is this pump overheating?"
 ```
 
 ## Ask a question
@@ -54,8 +61,11 @@ computers, so you need a key:
 3. Run `notepad .env`, put the key after `MODEL_API_KEY=`, and save. Git ignores
    this file, so the key stays on your computer.
 
+After changing the key, run `docker compose up -d`. Then open
+http://127.0.0.1:8501 and ask. You can also ask in PowerShell:
+
 ```powershell
-docker compose exec app python ask_manuals.py "Can I reuse the mechanical seal?"
+docker compose exec backend python ask_manuals.py "Can I reuse the mechanical seal?"
 ```
 
 The model sees only the five closest pieces of the manuals. It must name a page
@@ -69,7 +79,8 @@ improve its products, so don't send anything private.
 ## Run the tests
 
 ```powershell
-docker compose exec app python -m pytest
+docker compose exec backend python -m pytest
+docker compose exec frontend python -m pytest
 ```
 
 ## Check the text of a manual
@@ -78,7 +89,7 @@ This prints five random pages, to compare by eye with the real PDF. The two
 numbers are the first and last page to read, and you can leave them out.
 
 ```powershell
-docker compose exec app python check_pages.py data/manuals/goulds-3656-3756.pdf 1 14
+docker compose exec backend python check_pages.py ../data/manuals/goulds-3656-3756.pdf 1 14
 ```
 
 Page numbers count from the first page of the file, as a PDF viewer does. They

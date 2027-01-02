@@ -1,6 +1,6 @@
 """Print random pages of a manual, to compare by eye with the real PDF.
 
-Usage: python check_pages.py data/manuals/NAME.pdf [FIRST_PAGE LAST_PAGE]
+Usage: python check_pages.py ../data/manuals/NAME.pdf [FIRST_PAGE LAST_PAGE]
 """
 
 import random
