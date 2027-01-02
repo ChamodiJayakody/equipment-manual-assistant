@@ -5,6 +5,9 @@
 data/manuals/*
 !data/manuals/.gitkeep
 
+# Gemini's answers can quote the manuals, so they stay here too
+data/answers*.csv
+
 # Python
 .venv/
 __pycache__/
