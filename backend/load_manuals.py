@@ -7,7 +7,7 @@ from pathlib import Path
 
 from app.chunker import chunk_page
 from app.database import connect, count_chunks, create_table, replace_manual
-from app.embedder import embed_texts
+from app.embedder import embed_chunks
 from app.pdf_reader import read_pages
 
 MANUALS_FOLDER = Path(__file__).parent.parent / "data" / "manuals"
@@ -27,7 +27,7 @@ def main() -> None:
         for manual, last_page in LAST_ENGLISH_PAGE.items():
             pages = read_pages(MANUALS_FOLDER / f"{manual}.pdf", last_page=last_page)
             chunks = [chunk for page in pages for chunk in chunk_page(page)]
-            embeddings = embed_texts([chunk.text for chunk in chunks])
+            embeddings = embed_chunks(chunks)
             replace_manual(connection, manual, chunks, embeddings)
 
         counts = count_chunks(connection)
