@@ -86,6 +86,16 @@ def test_saved_answers_are_read_back_and_not_asked_again():
     score_answers.ask_questions([first])  # Would need the database if it asked.
 
 
+def test_only_an_unchanged_answer_keeps_its_earlier_mark(monkeypatch):
+    score_answers.save_rows([answered(answer="No.", mark="right")])
+    score_answers.ANSWERS_FILE.rename(score_answers.ANSWERS_FILE.parent / "answers-1.csv")
+    same, changed = answered(answer="No.", mark=""), answered(answer="Yes.", mark="")
+
+    score_answers.copy_earlier_marks([same, changed])
+
+    assert (same["mark"], changed["mark"]) == ("right", "")
+
+
 def test_a_made_up_answer_cannot_be_marked_right(monkeypatch):
     letters = iter(["r", "w"])
     monkeypatch.setattr("builtins.input", lambda text: next(letters))

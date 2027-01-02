@@ -35,6 +35,7 @@ def main() -> None:
     rows = read_rows(ANSWERS_FILE if ANSWERS_FILE.exists() else QUESTIONS_FILE)
     try:
         ask_questions(rows)
+        copy_earlier_marks(rows)
         mark_answers(rows)
     except ModelError as error:
         sys.exit(f"\n{error}\nThe answers so far are saved. Run this again to continue.")
@@ -115,6 +116,26 @@ def right_page(row: dict) -> str:
 
 
 # Step 2: mark
+
+
+def copy_earlier_marks(rows: list[dict]) -> None:
+    """Keep your mark from an earlier run if the answer is exactly the same.
+
+    Earlier runs are files such as answers-1.csv, next to answers.csv.
+    """
+    marks = {}
+    for path in sorted(ANSWERS_FILE.parent.glob("answers-*.csv")):
+        for row in read_rows(path):
+            marks[row["question"], row["answer"]] = row["mark"]
+
+    copied = 0
+    for row in rows:
+        if not row["mark"] and marks.get((row["question"], row["answer"])):
+            row["mark"] = marks[row["question"], row["answer"]]
+            copied += 1
+    if copied:
+        print(f"\n{copied} answers are the same as before, so they keep your mark.")
+        save_rows(rows)
 
 
 def mark_answers(rows: list[dict]) -> None:

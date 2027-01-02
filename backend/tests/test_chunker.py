@@ -35,8 +35,14 @@ def test_5_no_extra_chunk_that_only_repeats_words():
     assert chunk_texts("a b c d e", chunk_size=3, overlap=1) == ["a b c", "c d e"]
 
 
-def test_6_line_breaks_become_single_spaces():
-    assert chunk_texts("Stop\nthe  pump", chunk_size=5, overlap=0) == ["Stop the pump"]
+def test_6_each_row_of_a_table_stays_on_its_own_line():
+    table = "3-4 100\n5.5 - 11 50\n18.5 - 22 40\n"
+
+    assert chunk_texts(table, chunk_size=6, overlap=4) == [
+        "3-4 100\n5.5 - 11 50",
+        "5.5 - 11 50\n18.5 -",
+        "11 50\n18.5 - 22 40",
+    ]
 
 
 @pytest.mark.parametrize("overlap", [-1, 3, 4])

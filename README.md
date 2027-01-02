@@ -88,7 +88,7 @@ Gemini all 50 questions in `data/test_questions.csv`, then shows you each answer
 next to the correct one to mark. It saves everything in `data/answers.csv`, so you
 can stop with Ctrl+C and continue later. Git ignores that file, because the answers
 can quote the manuals. To score again after a change, rename it first, for example to
-`answers-1.csv`.
+`answers-1.csv`. You then mark only the answers that changed.
 
 ## Run the tests
 
