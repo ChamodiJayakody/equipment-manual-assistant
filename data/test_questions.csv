@@ -1,0 +1,51 @@
+type,question,manual,page,correct_answer
+reworded,We pulled the mechanical seal for a look. Can we stick the same one back in?,goulds-3656-3756,9,"No, fit a new seal whenever the old one has been removed."
+reworded,Gland's running hot. What do I do?,berkeley-be839,19,"Loosen the gland nuts evenly until water only drips out, about 40 to 60 drops per minute."
+reworded,Brand new seal is dripping a bit. Is it shot already?,grundfos-cr,27,"No, a new shaft seal needs a run-in period before the leakage drops to a normal level."
+reworded,Breaker keeps tripping every now and then. What's causing it?,grundfos-cr,35,"The breaker's overload setting is too low, or the voltage is low at peak times."
+clear,How do I choose a flywheel coupling for an engine-driven pump?,goulds-3656-3756,5,Divide BHP by RPM and multiply by 100 to get the demand number. Choose a coupling with a higher R rating that also fits the flywheel.
+clear,What are the parallel and angular alignment limits for a frame-mounted unit's coupling?,goulds-3656-3756,7,Parallel: 0.010 inch (0.254 mm) TIR or less. Angular: 0.020 inch (0.508 mm) TIR or less.
+clear,How large should the suction pipe be compared with the pump inlet?,berkeley-be839,8,At least one commercial pipe size larger than the pump inlet.
+clear,How much clearance between the impeller hub and wear ring is too much?,berkeley-be839,21,More than 0.020 inch on a side. Then replace the wear ring.
+clear,How heavy does the concrete foundation need to be?,grundfos-cr,14,At least 1.5 times the total mass of the pump with its motor.
+clear,Should the built-in bypass valve stay open when pumping liquid with air in it?,grundfos-cr,25,Yes if the operating pressure is below 6 bar. Close it if the pressure is constantly above 6 bar.
+clear,What is the maximum liquid temperature for a Goulds 3656/3756 with a standard seal?,goulds-3656-3756,3,212 F (100 C).
+clear,How many times per hour can a Goulds 3656/3756 be started?,goulds-3656-3756,3,"20 times, spread evenly over the hour."
+clear,How long must the grout harden before I fully tighten the foundation bolts on a Goulds frame-mounted unit?,goulds-3656-3756,4,48 hours.
+clear,How often should I regrease the Goulds bearing frame with a 1 5/8 inch shaft?,goulds-3656-3756,8,"Every 2,000 hours or every three months, whichever comes first."
+clear,What is the maximum shaft runout allowed when I reassemble the Goulds bearing frame?,goulds-3656-3756,9,0.002 inch (0.05 mm) TIR.
+clear,What torque does the 3/8 inch-16 impeller bolt need on a Goulds 3656/3756?,goulds-3656-3756,10,20 lb-ft (27 Nm).
+clear,Which oil should I use in the oiler of the Goulds Prime Safe arrangement?,goulds-3656-3756,11,SAE 30W oil.
+clear,How long is the Goulds pump warranty?,goulds-3656-3756,14,"12 months from installation or 18 months from manufacture, whichever is shorter."
+reworded,"If I stand behind the motor, which way should my Goulds spin?",goulds-3656-3756,8,Clockwise (right-hand).
+reworded,Water keeps dribbling out around the shaft of my Goulds with rope packing. How much is normal?,goulds-3656-3756,10,About 40 to 60 drops per minute while it runs.
+clear,How hot can the surface of the Berkeley pump bracket normally get?,berkeley-be839,19,Up to about 150 F.
+clear,What is the maximum parallel runout allowed when I align the Berkeley pump and motor shafts?,berkeley-be839,6,0.005 inch total indicated runout.
+clear,How far apart must the main drains of a swimming pool be for a Berkeley pump?,berkeley-be839,15,"At least three feet, measured center to center."
+clear,How big should the suction screen area be compared with the suction pipe area on a Berkeley pump?,berkeley-be839,8,At least four times the area of the suction pipe.
+clear,How often should the shaft assembly of a Berkeley bearing frame pump be taken apart for inspection?,berkeley-be839,22,At least once a year.
+clear,Which nameplate number matters most when I order Berkeley replacement parts?,berkeley-be839,25,The BM (Bill of Material) number.
+clear,How much should I subtract from the NPSHA if the Berkeley pump is 1000 feet above sea level?,berkeley-be839,3,"1.2 feet, and another 1.2 feet for each extra 1000 feet."
+clear,How far can the running voltage at a Berkeley pump's motor differ from the nameplate voltage?,berkeley-be839,27,By up to 10 percent above or below the nameplate voltage.
+reworded,No tools with me. Can I check by hand if the belts on my Berkeley are tight enough?,berkeley-be839,7,Yes. Press the middle of the span with your thumb: one belt should move by about its own thickness. Or twist it: it should turn a quarter turn.
+reworded,Mothballing the Berkeley until spring. How do I keep mice and bugs out of it?,berkeley-be839,23,Close off every open port.
+clear,How far must the foundation extend beyond the base frame of a Grundfos CR pump?,grundfos-cr,14,At least 100 mm on every side.
+clear,How many starts per hour are allowed for a Grundfos CR pump with a 7.5 kW motor?,grundfos-cr,40,50 starts per hour.
+clear,What torque do the base plate anchor bolts need on a Grundfos CR 15?,grundfos-cr,18,50 Nm.
+clear,Do Grundfos MG single-phase motors need extra motor protection?,grundfos-cr,24,"No, they have a built-in thermal overload switch."
+clear,In what steps can I turn the terminal box on a Grundfos CR motor?,grundfos-cr,23,"In 90 degree steps, which gives four positions."
+clear,What grease do Grundfos motors with grease nipples need?,grundfos-cr,31,"A high-temperature, lithium-based grease."
+clear,How much hotter than the liquid does the surface of a CRN MAGdrive pump get?,grundfos-cr,29,10 C hotter than the liquid.
+clear,Which pump version code in the Grundfos type key means magnetic drive?,grundfos-cr,8,M.
+reworded,My Grundfos is spinning but nothing comes out. What should I look at?,grundfos-cr,36,"Look for a blocked inlet pipe or pump, a foot or non-return valve stuck shut, a leak or air in the inlet pipe, or a motor turning the wrong way."
+reworded,It goes below zero here and my Grundfos sits unused. What stops it cracking?,grundfos-cr,32,Drain the pump when it isn't used in freezing weather.
+not_found,How much does a new Grundfos CR 15 cost?,,,
+not_found,How many hours does a mechanical seal usually last before it wears out?,,,
+not_found,Can I use the Goulds 3656 to pump seawater?,,,
+not_found,What torque should I use for the volute bolts on a Berkeley pump?,,,
+not_found,How much does the Berkeley B3ZRM weigh?,,,
+not_found,How loud is a Goulds 3656 in decibels?,,,
+not_found,How do I wire a float switch so the Berkeley stops when the tank is full?,,,
+not_found,What size solar panel do I need to run a Grundfos CR 5?,,,
+not_found,Can I check my Grundfos CR from an app on my phone?,,,
+not_found,How much oil does the gearbox on the Goulds 3756 take?,,,
